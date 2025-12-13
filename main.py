@@ -68,19 +68,17 @@ while True:
 
         place_taken = False
 
-        # Проверяем пересечение полигона с любой машиной
         for car_box in detected_boxes:
             if poly.intersects(car_box):
                 place_taken = True
                 break
 
         if place_taken:
-            color = (0, 0, 255)  # красный
+            color = (0, 0, 255)  
             occupied_count += 1
         else:
-            color = (0, 255, 0)  # зелёный
+            color = (0, 255, 0) 
 
-        # ПОЛУПРОЗРАЧНАЯ ЗАЛИВКА (красная или зеленая)
         overlay = frame.copy()
         cv2.fillPoly(overlay, [polygon_np], color)
         frame = cv2.addWeighted(overlay, 0.3, frame, 0.7, 0)
